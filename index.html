@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coming Soon Builder Pro — Design launch &amp; countdown pages</title>
+  <meta name="description" content="Design beautiful coming-soon and launch-countdown landing pages with a live preview and one-click standalone HTML export. No build step, no dependencies." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <!-- ============================ TOP BAR ============================ -->
+  <header class="topbar container">
+    <a class="brand" href="./" aria-label="Coming Soon Builder Pro home">
+      <span class="logo" aria-hidden="true">
+        <!-- rocket / launch icon -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+          <path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+          <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+        </svg>
+      </span>
+      <span>
+        Coming Soon <span class="gradient-text">Builder</span> Pro
+        <span class="sub hide-sm">Launch pages, instantly</span>
+      </span>
+    </a>
+
+    <span class="spacer"></span>
+
+    <!-- Mobile Edit/Preview toggle -->
+    <div class="segmented mobile-tabs" role="tablist" aria-label="Editor or preview">
+      <button type="button" role="tab" data-mobile-tab="edit" aria-selected="true">Edit</button>
+      <button type="button" role="tab" data-mobile-tab="preview" aria-selected="false">Preview</button>
+    </div>
+
+    <button class="btn btn--sm hide-sm" id="loadExampleBtn" type="button" title="Load a realistic example">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+      Example
+    </button>
+    <button class="btn btn--primary btn--sm" id="exportBtn" type="button" title="Export standalone HTML (Ctrl/Cmd+E)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+      Export
+    </button>
+
+    <button class="btn btn--icon btn--ghost" data-shortcut-help type="button" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    </button>
+    <button class="btn btn--icon btn--ghost" data-theme-toggle type="button" aria-label="Toggle dark / light theme" title="Toggle theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </header>
+
+  <!-- ============================ WORKSPACE ============================ -->
+  <main class="container workspace" data-mobile-view="edit">
+
+    <!-- ---------------------------- EDITOR ---------------------------- -->
+    <section class="editor" aria-label="Page editor">
+      <!-- Toolbar: templates + actions -->
+      <div class="editor-toolbar panel">
+        <div class="col gap-3">
+          <div class="row between center wrap gap-3">
+            <strong class="editor-title">Design your page</strong>
+            <span class="badge badge--info" id="subsBadge" title="Subscribers captured in preview / export">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+              Subscribers: <span id="subsCount">0</span>
+            </span>
+          </div>
+          <div class="templates" role="group" aria-label="Template presets">
+            <button class="tmpl" data-template="startup" type="button">
+              <span class="tmpl-swatch sw-startup" aria-hidden="true"></span>
+              Startup Dark
+            </button>
+            <button class="tmpl" data-template="agency" type="button">
+              <span class="tmpl-swatch sw-agency" aria-hidden="true"></span>
+              Agency Light
+            </button>
+            <button class="tmpl" data-template="minimal" type="button">
+              <span class="tmpl-swatch sw-minimal" aria-hidden="true"></span>
+              Minimal
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Accordion -->
+      <div class="accordion" id="accordion"><!-- panels injected by JS --></div>
+
+      <!-- Bottom actions -->
+      <div class="editor-actions">
+        <button class="btn btn--primary btn--block" id="exportBtn2" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          Export HTML
+        </button>
+        <button class="btn btn--block" id="copyBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy HTML
+        </button>
+        <button class="btn btn--danger btn--block" id="resetBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          Reset
+        </button>
+      </div>
+    </section>
+
+    <!-- ---------------------------- PREVIEW ---------------------------- -->
+    <section class="preview" aria-label="Live preview">
+      <div class="browser-frame">
+        <div class="browser-bar">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="url-pill" id="urlPill">yoursite.com</span>
+          <span class="frame-actions">
+            <button class="frame-btn" id="adminToggle" type="button" title="Preview the ?admin=1 subscriber panel">Admin</button>
+            <button class="frame-btn" id="refreshPreview" type="button" title="Refresh preview" aria-label="Refresh preview">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            </button>
+          </span>
+        </div>
+        <iframe id="previewFrame" class="preview-frame" title="Live landing page preview" sandbox="allow-scripts allow-same-origin"></iframe>
+      </div>
+      <p class="preview-hint muted text-c">Live preview — the countdown ticks in real time. Click <strong>Admin</strong> to test the subscriber panel.</p>
+    </section>
+  </main>
+
+  <footer class="app-footer container">
+    Built with <span class="gradient-text">Coming Soon Builder Pro</span> · No dependencies · Exports a single standalone file.
+  </footer>
+
+  <!-- ============================ SHORTCUTS MODAL ============================ -->
+  <div class="modal-backdrop" id="helpModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <div class="row between center" style="margin-bottom:var(--space-4)">
+        <h3 id="helpTitle" style="margin:0">Keyboard shortcuts</h3>
+        <button class="btn btn--icon btn--ghost" data-close-help type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <table class="shortcuts-table">
+        <tbody>
+          <tr><td>Export standalone HTML</td><td><kbd>Ctrl/⌘</kbd> <kbd>E</kbd></td></tr>
+          <tr><td>Copy HTML to clipboard</td><td><kbd>Ctrl/⌘</kbd> <kbd>Shift</kbd> <kbd>C</kbd></td></tr>
+          <tr><td>Save snapshot</td><td><kbd>Ctrl/⌘</kbd> <kbd>S</kbd></td></tr>
+          <tr><td>Show this help</td><td><kbd>?</kbd></td></tr>
+          <tr><td>Close dialogs</td><td><kbd>Esc</kbd></td></tr>
+        </tbody>
+      </table>
+      <p class="muted" style="margin:var(--space-4) 0 0;font-size:13px">Everything autosaves locally as you type — your design is restored when you return.</p>
+    </div>
+  </div>
+
+  <!-- ============================ EXPORT MODAL ============================ -->
+  <div class="modal-backdrop" id="exportModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="exportTitle" style="max-width:560px">
+      <div class="row between center" style="margin-bottom:var(--space-4)">
+        <h3 id="exportTitle" style="margin:0">Export your page</h3>
+        <button class="btn btn--icon btn--ghost" data-close-export type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <p class="muted" style="margin-top:0;font-size:14px">A single, fully self-contained HTML file — inline CSS &amp; JS, a working countdown, localStorage email capture, and a built-in <span class="mono">?admin=1</span> subscriber panel. No server required.</p>
+      <div class="field" style="margin-bottom:var(--space-4)">
+        <label for="exportFilename">File name</label>
+        <input type="text" id="exportFilename" value="index.html" spellcheck="false" />
+      </div>
+      <div class="row gap-3 wrap">
+        <button class="btn btn--primary flex-1" id="doDownload" type="button">Download file</button>
+        <button class="btn flex-1" id="doCopy" type="button">Copy to clipboard</button>
+      </div>
+      <details class="export-preview">
+        <summary>Preview generated source</summary>
+        <pre><code id="exportSource" class="mono"></code></pre>
+      </details>
+    </div>
+  </div>
+
+  <!-- ============================ CONFIRM MODAL ============================ -->
+  <div class="modal-backdrop" id="confirmModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" style="max-width:420px">
+      <h3 id="confirmTitle" style="margin-top:0">Reset everything?</h3>
+      <p class="muted" style="font-size:14px">This clears your current design and restores defaults. Captured preview subscribers are kept. This can't be undone.</p>
+      <div class="row gap-3" style="margin-top:var(--space-5)">
+        <button class="btn flex-1" data-confirm-cancel type="button">Cancel</button>
+        <button class="btn btn--danger flex-1" id="confirmReset" type="button">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts: core first (provides WUS), then app modules (classic scripts) -->
+  <script src="assets/js/core.js"></script>
+  <script src="js/templates.js"></script>
+  <script src="js/generator.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
