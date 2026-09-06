@@ -308,8 +308,8 @@
       '  var input=form.querySelector("input");var email=(input.value||"").trim();\n' +
       '  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){if(note)note.textContent="Please enter a valid email address.";return;}\n' +
       '  var subs=getSubs();\n' +
-      '  if(subs.some(function(s){return s.email.toLowerCase()===email.toLowerCase()})){if(note)note.textContent="You are already on the list.";}\n' +
-      '  else{subs.push({email:email,ts:Date.now()});setSubs(subs);}\n' +
+      '  if(subs.some(function(s){return s.email.toLowerCase()===email.toLowerCase()})){if(note)note.textContent="You are already on the list.";return;}\n' +
+      '  subs.push({email:email,ts:Date.now()});setSubs(subs);\n' +
       '  cap.classList.add("done");\n' +
       ' });\n' +
       '}\n' +
